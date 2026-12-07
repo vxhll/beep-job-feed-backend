@@ -1,490 +1,189 @@
-🚀 Pehla Kadam — Job Feed API
+# Pehla Kadam — Job Feed API
 
+**A simple, fast, fresher-focused job discovery API built with Python and FastAPI.**
 
+[![Live API](https://img.shields.io/badge/API-Live-brightgreen)](https://beep-job-feed-backend-tc24.onrender.com/jobs)
+[![FastAPI](https://img.shields.io/badge/Framework-FastAPI-009688)](https://fastapi.tiangolo.com/)
+[![Python](https://img.shields.io/badge/Language-Python-blue)](https://www.python.org/)
 
-<p align="center">   <strong>A Simple, Fast \& Fresher-Focused Job Discovery API</strong>   <br />   Built with Python and FastAPI for the Beep Engineering Backend Hiring Task. </p>
+---
 
+## Overview
 
+Pehla Kadam is a lightweight REST API developed for the Beep Engineering backend hiring task.
 
-<p align="center">   <a href="https://beep-job-feed-backend-tc24.onrender.com/jobs">     <img src="https://img.shields.io/badge/API-Live-brightgreen?style=for-the-badge" alt="Live API" />   </a>   <a href="https://github.com/vxhll/beep-job-feed-backend">     <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge\&logo=github" alt="GitHub Repository" />   </a>   <a href="https://beep-job-feed-backend-tc24.onrender.com/docs">     <img src="https://img.shields.io/badge/Swagger-API%20Docs-green?style=for-the-badge\&logo=swagger" alt="Swagger Documentation" />   </a> </p>
+It uses **325 fictional job posts** supplied with the task and supports city filtering, job-title search, fresher-focused filtering, duplicate removal, and newest-first sorting.
 
+## Live Demo
 
+| Resource | URL |
+|---|---|
+| Live Jobs API | [Open API](https://beep-job-feed-backend-tc24.onrender.com/jobs) |
+| Swagger Documentation | [View API Docs](https://beep-job-feed-backend-tc24.onrender.com/docs) |
+| GitHub Repository | [View Source Code](https://github.com/vxhll/beep-job-feed-backend) |
 
-📌 Overview
+## Features
 
+- **City filtering:** Case-insensitive city matching and supported city aliases.
+- **Job-title search:** Case-insensitive substring matching.
+- **Fresher filtering:** Includes jobs accepting 0 or 1 years of experience by default.
+- **Experience parsing:** Extracts the minimum numeric experience requirement.
+- **Duplicate removal:** Compares normalized job details and canonicalized URLs.
+- **Date sorting:** Returns newest job posts first.
+- **REST API:** Exposes filtering through a FastAPI endpoint.
 
+## Tech Stack
 
-Pehla Kadam is a lightweight REST API designed to help users discover relevant job opportunities through flexible search and filtering.
+| Technology | Purpose |
+|---|---|
+| Python | Core implementation |
+| FastAPI | REST API |
+| Uvicorn | ASGI server |
+| Pytest | Automated testing |
 
+## Project Structure
 
-
-Built using 325 fictional job posts supplied for the Beep Engineering backend hiring task, the API supports city-based filtering, job-title search, fresher eligibility, duplicate removal, and newest-first sorting.
-
-
-
-🌐 Live Demo
-
-
-
-Resource
-
-
-
-Link
-
-
-
-🚀 Live Jobs API
-
-
-
-Open API
-
-
-
-📖 Swagger Documentation
-
-
-
-Explore API
-
-
-
-💻 GitHub Repository
-
-
-
-View Source Code
-
-
-
-✨ Key Features
-
-
-
-Feature
-
-
-
-Description
-
-
-
-📍 City Filtering
-
-
-
-Case-insensitive city matching with supported city aliases
-
-
-
-🔎 Job Search
-
-
-
-Search job titles using case-insensitive substring matching
-
-
-
-🎓 Fresher-Friendly
-
-
-
-Includes jobs accepting 0 or 1 years of experience by default
-
-
-
-📊 Experience Parsing
-
-
-
-Extracts the minimum numeric experience requirement
-
-
-
-♻️ Duplicate Removal
-
-
-
-Identifies duplicates using normalized job details and canonicalized URLs
-
-
-
-🕒 Latest Jobs First
-
-
-
-Sorts results by posting date, newest first
-
-
-
-⚡ REST API
-
-
-
-Provides job search through a FastAPI endpoint
-
-
-
-🛠️ Tech Stack
-
-
-
-<p>   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white" alt="Python" />   <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square\&logo=fastapi\&logoColor=white" alt="FastAPI" />   <img src="https://img.shields.io/badge/Uvicorn-4051B5?style=flat-square" alt="Uvicorn" />   <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square\&logo=pytest\&logoColor=white" alt="Pytest" /> </p>
-
-
-
-📂 Project Structure
-
-
-
+```text
 beep-job-feed-backend/
-
-│
-
 ├── data/
-
 │   └── jobs.json
-
-│
-
 ├── jobfeed/
-
-│   ├── \_\_init\_\_.py
-
+│   ├── __init__.py
 │   └── feed.py
-
-│
-
 ├── tests/
-
-│   └── test\_feed.py
-
-│
-
+│   └── test_feed.py
 ├── main.py
-
 ├── requirements.txt
-
 ├── NOTES.md
-
 ├── ISSUE.md
-
 └── README.md
+```
 
+## Getting Started
 
+### 1. Clone the repository
 
-⚙️ Getting Started
-
-
-
-Follow these steps to run the project locally.
-
-
-
-1\. Clone the repository
-
-
-
+```bash
 git clone https://github.com/vxhll/beep-job-feed-backend.git
-
 cd beep-job-feed-backend
+```
 
+### 2. Create and activate a virtual environment
 
+**Windows:**
 
-2\. Create a virtual environment
-
-
-
-Windows
-
-
-
+```bash
 python -m venv .venv
+.venv\Scripts\activate
+```
 
-.venv\\Scripts\\activate
+**macOS / Linux:**
 
-
-
-macOS / Linux
-
-
-
+```bash
 python -m venv .venv
-
 source .venv/bin/activate
+```
 
+### 3. Install dependencies
 
-
-3\. Install dependencies
-
-
-
+```bash
 pip install -r requirements.txt
+```
 
+## Run Tests
 
-
-🧪 Run Tests
-
-
-
-Execute the supplied test suite from the project root:
-
-
-
+```bash
 python -m pytest -q
+```
 
+## Start the API
 
-
-▶️ Start the API
-
-
-
-Run the development server:
-
-
-
+```bash
 python -m uvicorn main:app --reload
+```
 
+The local API runs at `http://127.0.0.1:8000`.
 
+Interactive API documentation: `http://127.0.0.1:8000/docs`
 
-The local API will be available at:
+---
 
+## API Reference
 
+### `GET /jobs`
 
-http://127.0.0.1:8000
+Returns job listings based on optional query parameters.
 
+| Parameter | Type | Description | Default |
+|---|---|---|---|
+| `city` | String | Filter jobs by city | None |
+| `q` | String | Search within job titles | None |
+| `fresher_only` | Boolean | Return only fresher-eligible jobs | `true` |
 
+### Example Requests
 
-Interactive Swagger documentation:
+**Get the default fresher job feed**
 
-
-
-http://127.0.0.1:8000/docs
-
-
-
-🔍 API Reference
-
-
-
+```http
 GET /jobs
+```
 
+**Find fresher jobs in Pune**
 
-
-Returns job listings based on the supplied query parameters.
-
-
-
-Query Parameters
-
-
-
-Parameter
-
-
-
-Type
-
-
-
-Description
-
-
-
-Default
-
-
-
-city
-
-
-
-String
-
-
-
-Filter jobs by city
-
-
-
-None
-
-
-
-q
-
-
-
-String
-
-
-
-Search within job titles
-
-
-
-None
-
-
-
-fresher\_only
-
-
-
-Boolean
-
-
-
-Return only fresher-eligible jobs
-
-
-
-true
-
-
-
-Example Requests
-
-
-
-1\. Get the default fresher job feed
-
-
-
-GET /jobs
-
-
-
-2\. Find fresher jobs in Pune
-
-
-
+```http
 GET /jobs?city=Pune
+```
 
+**Search for analyst roles in Pune**
 
+```http
+GET /jobs?city=Pune&q=analyst
+```
 
-3\. Search for analyst roles in Pune
+**Search across all experience levels**
 
+```http
+GET /jobs?q=engineer&fresher_only=false
+```
 
+### Sample JSON Response
 
-GET /jobs?city=Pune\&q=analyst
-
-
-
-4\. Search engineer roles across all experience levels
-
-
-
-GET /jobs?q=engineer\&fresher\_only=false
-
-
-
-Sample JSON Response
-
-
-
-\[
-
-&#x20; {
-
-&#x20;   "id": "J156",
-
-&#x20;   "title": "Data Analyst",
-
-&#x20;   "company": "Acme Labs",
-
-&#x20;   "city": "Pune",
-
-&#x20;   "experience": "0-2 yrs",
-
-&#x20;   "posted\_on": "2026-11-13",
-
-&#x20;   "url": "https://jobs.example.com/156"
-
-&#x20; }
-
+```json
+[
+  {
+    "id": "J156",
+    "title": "Data Analyst",
+    "company": "Acme Labs",
+    "city": "Pune",
+    "experience": "0-2 yrs",
+    "posted_on": "2026-11-13",
+    "url": "https://jobs.example.com/156"
+  }
 ]
+```
 
+## Search Function
 
+The core search function is implemented in `jobfeed/feed.py`:
 
-🧠 Core Search Logic
-
-
-
-The main search function is implemented in jobfeed/feed.py.
-
-
-
+```python
 search(
-
-&#x20;   jobs,
-
-&#x20;   city=None,
-
-&#x20;   role\_contains=None,
-
-&#x20;   fresher\_only=True
-
+    jobs,
+    city=None,
+    role_contains=None,
+    fresher_only=True
 )
+```
 
+It removes duplicates, normalizes city names, applies the requested filters, and sorts matching jobs by posting date.
 
+## Implementation Notes
 
-It performs the following operations:
+- The supplied test files were preserved.
+- Existing public function names were retained.
+- The API query parameter `q` maps to `role_contains`.
+- Implementation changes are documented in `NOTES.md`.
 
+## Data Disclaimer
 
-
-Removes duplicate job listings.
-
-
-
-Normalizes city names and supported aliases.
-
-
-
-Filters jobs by city when requested.
-
-
-
-Matches job titles using case-insensitive substring search.
-
-
-
-Applies the fresher eligibility filter when enabled.
-
-
-
-Sorts matching jobs by posting date, newest first.
-
-
-
-📋 Implementation Notes
-
-
-
-Original supplied test files were preserved.
-
-
-
-Existing public function names were retained.
-
-
-
-API query parameter q maps to the role\_contains search argument.
-
-
-
-Implementation decisions and changes are documented in NOTES.md.
-
-
-
-⚠️ Data Disclaimer
-
-
-
-All 325 job listings in data/jobs.json are fictional sample records supplied specifically for this hiring task. They do not represent actual job vacancies.
-
-
-
-<p align="center">   <strong>Built with Python \& FastAPI</strong>   <br />   <sub>Beep Engineering — Backend Hiring Task · December 2026</sub> </p>
-
+All 325 job listings in `data/jobs.json` are fictional sample records supplied specifically for this hiring task. They do not represent actual job vacancies.
